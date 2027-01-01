@@ -1,0 +1,640 @@
+{
+  "entities": {
+    "Publication": {
+      "title": "Publicación",
+      "description": "Nota de coyuntura, reporte sectorial, policy brief o documento de trabajo del Observatorio Económico FCE-UNMSM.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único del documento.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "code": {
+          "type": "string",
+          "description": "Código editorial estandarizado (p. ej. OE-FCE-2026-01).",
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Título principal de la publicación.",
+          "maxLength": 200
+        },
+        "slug": {
+          "type": "string",
+          "description": "Identificador amigable para URL.",
+          "maxLength": 120,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Bajada o subtítulo editorial.",
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "description": "Serie o formato de publicación.",
+          "enum": [
+            "nota_coyuntura",
+            "reporte_sectorial",
+            "policy_brief",
+            "documento_trabajo"
+          ]
+        },
+        "topic": {
+          "type": "string",
+          "description": "Eje temático principal.",
+          "enum": [
+            "macro_finanzas",
+            "mercado_laboral",
+            "sectorial_regional",
+            "politica_publica"
+          ]
+        },
+        "authors": {
+          "type": "array",
+          "description": "Lista de autores estudiantes o investigadores.",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 20
+        },
+        "advisor": {
+          "type": "string",
+          "description": "Docente asesor o revisor académico (opcional).",
+          "maxLength": 160
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Fecha de publicación en formato YYYY-MM-DD.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Resumen ejecutivo de la publicación.",
+          "maxLength": 800
+        },
+        "body": {
+          "type": "string",
+          "description": "Cuerpo completo del análisis en texto estructurado.",
+          "maxLength": 12000
+        },
+        "keyFindings": {
+          "type": "array",
+          "description": "Hallazgos principales destacados.",
+          "items": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "maxItems": 12
+        },
+        "sources": {
+          "type": "string",
+          "description": "Fuentes estadísticas y bibliográficas utilizadas.",
+          "maxLength": 1000
+        },
+        "suggestedCitation": {
+          "type": "string",
+          "description": "Cita sugerida en formato académico APA.",
+          "maxLength": 600
+        },
+        "pdfUrl": {
+          "type": "string",
+          "description": "Enlace opcional al documento PDF.",
+          "maxLength": 500
+        },
+        "repoUrl": {
+          "type": "string",
+          "description": "Enlace opcional al repositorio de código y replicación.",
+          "maxLength": 500
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Indica si se destaca en portada."
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado editorial del documento.",
+          "enum": ["draft", "published"]
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del editor que creó el registro.",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "title",
+        "slug",
+        "subtitle",
+        "category",
+        "topic",
+        "authors",
+        "publishedAt",
+        "summary",
+        "body",
+        "keyFindings",
+        "sources",
+        "suggestedCitation",
+        "featured",
+        "status",
+        "ownerId"
+      ]
+    },
+    "ObservatoryChart": {
+      "title": "Gráfico del Observatorio",
+      "description": "Visualización numerada semanal o coyuntural de Data Observatorio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único del gráfico.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "number": {
+          "type": "string",
+          "description": "Numeración editorial (p. ej. Gráfico N.° 01).",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "description": "Título descriptivo del gráfico.",
+          "maxLength": 200
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Subtítulo con periodo y alcance.",
+          "maxLength": 300
+        },
+        "topic": {
+          "type": "string",
+          "description": "Eje temático asociado.",
+          "enum": [
+            "macro_finanzas",
+            "mercado_laboral",
+            "sectorial_regional",
+            "politica_publica"
+          ]
+        },
+        "chartType": {
+          "type": "string",
+          "description": "Tipo de visualización SVG.",
+          "enum": ["bar", "horizontal_bar", "line"]
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unidad de medida de los valores.",
+          "maxLength": 40
+        },
+        "source": {
+          "type": "string",
+          "description": "Fuente oficial y elaboración.",
+          "maxLength": 200
+        },
+        "series": {
+          "type": "array",
+          "description": "Puntos de la serie de datos.",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "value": {
+                "type": "number"
+              },
+              "highlight": {
+                "type": "boolean"
+              }
+            },
+            "required": ["label", "value"]
+          }
+        },
+        "note": {
+          "type": "string",
+          "description": "Nota metodológica breve.",
+          "maxLength": 500
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Fecha de publicación en formato YYYY-MM-DD.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Indica si se muestra como gráfico destacado."
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado editorial del gráfico.",
+          "enum": ["draft", "published"]
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del editor propietario.",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "title",
+        "subtitle",
+        "topic",
+        "chartType",
+        "unit",
+        "source",
+        "series",
+        "note",
+        "publishedAt",
+        "featured",
+        "status",
+        "ownerId"
+      ]
+    },
+    "ObservatoryEvent": {
+      "title": "Evento o Aparición en Medios",
+      "description": "Evento académico, seminario o mención en prensa del Observatorio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único del evento.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "description": "Categoría de agenda o difusión.",
+          "enum": ["evento", "seminario", "prensa"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Título del evento o nota de prensa.",
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "description": "Fecha legible o ISO.",
+          "maxLength": 40
+        },
+        "timeOrOutlet": {
+          "type": "string",
+          "description": "Horario y sede o medio de comunicación.",
+          "maxLength": 120
+        },
+        "speakerOrAuthor": {
+          "type": "string",
+          "description": "Ponente, panelista o investigador citado.",
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "description": "Resumen del evento o aparición.",
+          "maxLength": 600
+        },
+        "quote": {
+          "type": "string",
+          "description": "Cita destacada opcional para apariciones en prensa.",
+          "maxLength": 500
+        },
+        "externalUrl": {
+          "type": "string",
+          "description": "Enlace externo de registro o nota de prensa (opcional).",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado de publicación.",
+          "enum": ["draft", "published"]
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del editor propietario.",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "date",
+        "timeOrOutlet",
+        "speakerOrAuthor",
+        "summary",
+        "status",
+        "ownerId"
+      ]
+    },
+    "OpenDataset": {
+      "title": "Conjunto de Datos Abiertos",
+      "description": "Repositorio de bases procesadas, scripts y documentación reproducible.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único del dataset.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "code": {
+          "type": "string",
+          "description": "Código de nomenclatura del repositorio.",
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Nombre del conjunto de datos o paquete de replicación.",
+          "maxLength": 200
+        },
+        "sourceOrg": {
+          "type": "string",
+          "description": "Institución fuente principal.",
+          "enum": ["ENAHO-INEI", "BCRP", "MEF", "MTPE", "MIXTO"]
+        },
+        "tools": {
+          "type": "array",
+          "description": "Herramientas o lenguajes utilizados (R, Stata, Python, Excel).",
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "maxItems": 10
+        },
+        "description": {
+          "type": "string",
+          "description": "Descripción del contenido y alcance metodológico.",
+          "maxLength": 600
+        },
+        "period": {
+          "type": "string",
+          "description": "Periodo temporal cubierto.",
+          "maxLength": 80
+        },
+        "repoUrl": {
+          "type": "string",
+          "description": "Enlace al repositorio de código y diccionario de variables.",
+          "maxLength": 500
+        },
+        "driveUrl": {
+          "type": "string",
+          "description": "Enlace opcional a archivos en Google Drive.",
+          "maxLength": 500
+        },
+        "license": {
+          "type": "string",
+          "description": "Licencia de uso y reutilización (p. ej. CC BY 4.0).",
+          "maxLength": 60
+        },
+        "updatedLabel": {
+          "type": "string",
+          "description": "Etiqueta de última actualización.",
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado editorial.",
+          "enum": ["draft", "published"]
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del editor propietario.",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "title",
+        "sourceOrg",
+        "tools",
+        "description",
+        "period",
+        "repoUrl",
+        "license",
+        "updatedLabel",
+        "status",
+        "ownerId"
+      ]
+    },
+    "SubscriberRecord": {
+      "title": "Suscripción al Boletín",
+      "description": "Preferencias de suscripción al boletín del Observatorio por usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID del usuario autenticado.",
+          "maxLength": 128
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID propietario (debe coincidir con uid).",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "Correo electrónico del suscriptor.",
+          "maxLength": 160
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nombre completo del suscriptor.",
+          "maxLength": 120
+        },
+        "affiliation": {
+          "type": "string",
+          "description": "Facultad, universidad, medio o institución.",
+          "maxLength": 120
+        },
+        "topics": {
+          "type": "array",
+          "description": "Temas de interés seleccionados.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "macro_finanzas",
+              "mercado_laboral",
+              "sectorial_regional",
+              "politica_publica"
+            ]
+          },
+          "maxItems": 4
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Indica si la suscripción está activa."
+        }
+      },
+      "required": [
+        "uid",
+        "ownerId",
+        "email",
+        "fullName",
+        "affiliation",
+        "topics",
+        "active"
+      ]
+    },
+    "InquiryRecord": {
+      "title": "Consulta o Solicitud",
+      "description": "Mensaje enviado por visitantes para consultas, prensa, colaboración o convocatorias.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único de la consulta.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID del usuario que envió la consulta.",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nombre completo del remitente.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Correo electrónico de contacto.",
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "description": "Institución, medio o afiliación.",
+          "maxLength": 160
+        },
+        "inquiryType": {
+          "type": "string",
+          "description": "Tipo de solicitud.",
+          "enum": ["consulta", "prensa", "colaboracion", "convocatoria"]
+        },
+        "subject": {
+          "type": "string",
+          "description": "Asunto de la consulta.",
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "description": "Contenido detallado del mensaje.",
+          "maxLength": 2500
+        },
+        "status": {
+          "type": "string",
+          "description": "Estado de atención editorial.",
+          "enum": ["new", "reviewed", "replied"]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Marca temporal ISO opcional de creación.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fullName",
+        "email",
+        "organization",
+        "inquiryType",
+        "subject",
+        "message",
+        "status"
+      ]
+    },
+    "EditorRecord": {
+      "title": "Editor Autorizado",
+      "description": "Miembro del equipo editorial con permisos de gestión en el panel.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del editor.",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "Correo institucional o Google del editor.",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre público del editor.",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Cargo dentro de la gobernanza del Observatorio.",
+          "maxLength": 80
+        },
+        "area": {
+          "type": "string",
+          "description": "Área temática o editorial asignada.",
+          "maxLength": 80
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Indica si el permiso editorial está vigente."
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "UID o correo del administrador que habilitó el acceso.",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "area",
+        "active",
+        "addedBy"
+      ]
+    }
+  },
+  "firestore": {
+    "/publications/{pubId}": {
+      "schema": "Publication",
+      "description": "Publicaciones editoriales y documentos de investigación (lectura pública solo cuando status == 'published')."
+    },
+    "/charts/{chartId}": {
+      "schema": "ObservatoryChart",
+      "description": "Gráficos numerados de Data Observatorio (lectura pública solo cuando status == 'published')."
+    },
+    "/events/{eventId}": {
+      "schema": "ObservatoryEvent",
+      "description": "Eventos académicos, seminarios y apariciones en medios (lectura pública solo cuando status == 'published')."
+    },
+    "/datasets/{datasetId}": {
+      "schema": "OpenDataset",
+      "description": "Repositorios de datos abiertos y scripts de replicación (lectura pública solo cuando status == 'published')."
+    },
+    "/subscribers/{uid}": {
+      "schema": "SubscriberRecord",
+      "description": "Preferencias del boletín pertenecientes a cada usuario autenticado (y lectura para editores activos)."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "InquiryRecord",
+      "description": "Consultas, prensa y colaboraciones enviadas por usuarios autenticados (lectura propia o de editores activos)."
+    },
+    "/editors/{uid}": {
+      "schema": "EditorRecord",
+      "description": "Registro de editores autorizados administrado exclusivamente por el administrador principal."
+    }
+  }
+}

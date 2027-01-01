@@ -1,0 +1,100 @@
+/* Design tokens — Observatorio Económico FCE-UNMSM */
+
+:root {
+  /* Institutional guinda (UNMSM / FCE) */
+  --brand: #5C1422;
+  --brand-deep: #430D18;
+  --brand-soft: #8A2638;
+  --brand-tint: #F4E8EA;
+  --brand-line: rgba(92, 20, 34, 0.22);
+
+  /* Editorial ink & graphite */
+  --ink: #1B2430;
+  --ink-muted: #526071;
+  --ink-subtle: #6B7785;
+  --ink-inverse: #F7F6F3;
+  --ink-inverse-muted: rgba(247, 246, 243, 0.78);
+
+  /* Paper & crisp editorial surfaces */
+  --paper: #F7F6F3;
+  --surface: #FFFFFF;
+  --surface-tint: #EFECE6;
+  --line: rgba(27, 36, 48, 0.14);
+  --line-soft: rgba(27, 36, 48, 0.08);
+  --line-strong: rgba(27, 36, 48, 0.26);
+
+  /* Secondary data visualization teal */
+  --data: #2E6F73;
+  --data-deep: #215256;
+  --data-tint: #E6F1F1;
+
+  /* Status tokens (WCAG AA contrast pairs) */
+  --positive: #006B47;
+  --positive-bg: #E9F5F0;
+  --warning: #7A5200;
+  --warning-bg: #FBF5E6;
+  --error: #B42318;
+  --error-bg: #FDECEB;
+
+  /* Typography */
+  --font-serif: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid typographic scale (max <= 2.5x min) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-2xl: clamp(1.4rem, 1.18rem + 0.9vw, 1.9rem);
+  --text-3xl: clamp(1.6rem, 1.25rem + 1.4vw, 2.35rem);
+  --text-hero: clamp(1.85rem, 1.35rem + 2vw, 3rem);
+
+  /* Line heights (unitless) */
+  --leading-tight: 1.15;
+  --leading-snug: 1.28;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.68;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Layout */
+  --container-max: 78rem;
+  --container-pad: clamp(1rem, 0.75rem + 1.5vw, 2rem);
+  --measure: 65ch;
+
+  /* Radii — crisp think-tank editorial corners */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* Subtle editorial elevation */
+  --shadow-xs: 0 1px 2px rgba(27, 36, 48, 0.04);
+  --shadow-sm: 0 2px 8px rgba(27, 36, 48, 0.06);
+  --shadow-md: 0 10px 28px rgba(27, 36, 48, 0.09);
+  --shadow-modal: 0 24px 64px rgba(27, 36, 48, 0.24);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+
+  /* Stacking layers */
+  --z-header: 40;
+  --z-toast: 80;
+}
