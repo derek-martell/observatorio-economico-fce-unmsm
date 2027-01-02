@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react';
+import { ObservatorioLogo } from './ObservatorioLogo';
 
 export interface FooterProps {
   onOpenAdmin: () => void;
@@ -153,26 +154,15 @@ export function Footer({ onOpenAdmin }: FooterProps) {
           <div className="oe-footer__grid">
             <div className="oe-footer__brand">
               <div className="oe-footer__brand-head">
-                <svg
-                  width="38"
-                  height="38"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                  style={{ flex: 'none' }}
-                >
-                  <rect width="48" height="48" rx="6" fill="#5C1422" />
-                  <path
-                    d="M17.2 14.5C12.9 14.5 10.2 18.2 10.2 24C10.2 29.8 12.9 33.5 17.2 33.5C21.5 33.5 24.2 29.8 24.2 24C24.2 18.2 21.5 14.5 17.2 14.5ZM17.2 30.2C14.9 30.2 13.7 27.9 13.7 24C13.7 20.1 14.9 17.8 17.2 17.8C19.5 17.8 20.7 20.1 20.7 24C20.7 27.9 19.5 30.2 17.2 30.2Z"
-                    fill="#FFFFFF"
-                  />
-                  <path
-                    d="M27.3 15V33H37.8V29.8H30.7V25.3H36.6V22.2H30.7V18.2H37.5V15H27.3Z"
-                    fill="#F4E8EA"
-                  />
-                  <rect x="10" y="36.5" width="28" height="1.5" fill="#2E6F73" />
-                </svg>
+                <ObservatorioLogo
+                  size={42}
+                  ariaHidden
+                  style={{
+                    flex: 'none',
+                    borderRadius: '7px',
+                    boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.14)',
+                  }}
+                />
                 <div>
                   <p className="oe-footer__brand-title">Observatorio Económico</p>
                   <p className="oe-footer__brand-sub">FCE · UNMSM</p>

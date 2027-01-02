@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"
+     role="img" aria-label="Observatorio Económico FCE-UNMSM" shape-rendering="geometricPrecision">
+  <defs>
+    <mask id="oe-dome-mask">
+      <rect x="0" y="0" width="200" height="200" fill="white" />
+      <path d="M 74 79 Q 95 97 99 145 L 119 145 Q 115 95 88 76 Z" fill="black" />
+      <g transform="translate(102, 108) rotate(-44)">
+        <rect x="-13" y="-8.8" width="15" height="17.6" rx="1" fill="black" />
+        <rect x="1.5" y="-12.6" width="38" height="25.2" rx="2" fill="black" />
+      </g>
+    </mask>
+    <mask id="oe-scope-mask">
+      <rect x="0" y="0" width="200" height="200" fill="white" />
+      <g transform="translate(102, 108) rotate(-44)">
+        <rect x="-0.2" y="-13" width="3.4" height="26" fill="black" />
+        <ellipse cx="32.2" cy="0" rx="3.4" ry="7.1" fill="black" />
+      </g>
+    </mask>
+  </defs>
+  <rect x="4" y="4" width="192" height="192" rx="32" fill="#5C1422" />
+  <rect x="24" y="147.5" width="152" height="9" rx="4.5" fill="#F7F6F3" />
+  <path d="M 30 142 C 30 100 55 80 83 80 C 111 80 136 100 136 142 Z"
+        fill="#F7F6F3" mask="url(#oe-dome-mask)" />
+  <g mask="url(#oe-scope-mask)">
+    <g transform="translate(102, 108) rotate(-44)">
+      <rect x="-12" y="-5.2" width="12.8" height="10.4" rx="1" fill="#F7F6F3" />
+      <path d="M 3.2 -8.6 L 32.2 -9.4 A 4.8 9.4 0 0 1 32.2 9.4 L 3.2 8.6 Z" fill="#F7F6F3" />
+    </g>
+  </g>
+  <path d="M 156 37.5 L 159.2 45.8 L 167.5 49 L 159.2 52.2 L 156 60.5 L 152.8 52.2 L 144.5 49 L 152.8 45.8 Z"
+        fill="#8CD1D4" />
+</svg>

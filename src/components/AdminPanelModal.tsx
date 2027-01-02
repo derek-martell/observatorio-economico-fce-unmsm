@@ -27,6 +27,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { ObservatorioLogo } from './ObservatorioLogo';
 import {
   CATEGORY_LABELS,
   CATEGORY_ORDER,
@@ -1432,7 +1433,7 @@ export function AdminPanelModal({
       {!user && (
         <div className="modal-body">
           <div className="oe-admin-login">
-            <div className="oe-admin-monogram" aria-hidden="true">OE</div>
+            <ObservatorioLogo size={56} ariaHidden style={{ marginInline: 'auto' }} />
             <h3>Observatorio Económico FCE-UNMSM</h3>
             <p style={{ color: 'var(--ink-muted)', fontSize: 'var(--text-sm)' }}>
               Inicia sesión con tu cuenta de Google para gestionar tus preferencias del boletín,
